@@ -117,7 +117,6 @@ for i, chunk in enumerate(splitter.split_text(text), 1):
 
 ## 6. Things to Check in the Code
 
-- **Section headers are copy-pasted.** All three say "1. FIXED-SIZE CHUNKING". The second should be "2. PARAGRAPH (SEPARATOR-BASED) CHUNKING" and the third "3. RECURSIVE CHUNKING".
 - **`chunk_size` is in characters, not words or lines** (the default length function counts characters).
 - **The paragraph splitter will warn** that some chunks are longer than 100. Each paragraph in your text is longer than 100 characters, and `CharacterTextSplitter` can't split further on `"\n\n"`. This is the "too big" problem in action.
 - **Semantic chunking is not in `langchain-text-splitters`.** It needs an embedding model to detect topic changes (e.g. `SemanticChunker` in `langchain_experimental`), so it isn't part of this code.
